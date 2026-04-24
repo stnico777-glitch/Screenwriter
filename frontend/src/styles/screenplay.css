@@ -1,0 +1,164 @@
+/* Screenplay Editor - tiptap-pagination-plus. */
+
+.screenplay-editor-centering {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 100%;
+}
+
+.screenplay-editor-centering > div {
+  flex: 0 0 auto;
+}
+
+.screenplay-editor-root {
+  font-family: 'Courier', 'Courier New', monospace;
+  font-size: 12pt;
+  line-height: 16px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+  direction: ltr;
+  background-color: #ffffff;
+  caret-color: #111111;
+}
+
+.screenplay-editor-root .ProseMirror {
+  outline: none;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  caret-color: inherit;
+}
+
+/* Screenplay block formatting - must not create BFC that breaks float pagination */
+/* Default max-width 50ch for SHOT, NOTE, etc. - overridden per type below */
+.screenplay-editor-root [data-screenplay-block] {
+  display: block;
+  overflow: visible;
+  contain: none;
+  min-height: 12pt;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  max-width: 50ch;
+}
+
+/* Override tiptap-pagination-plus display:table so caret aligns with text */
+.screenplay-editor-root [data-screenplay-block]:has(>br.ProseMirror-trailingBreak:only-child) {
+  display: block !important;
+  width: auto;
+}
+
+.screenplay-editor-root [data-screenplay-block][data-block-type="SCENE_HEADING"] {
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-left: 0.5in;
+  margin-right: 0.5in;
+  margin-top: 24pt;
+  margin-bottom: 12pt;
+  max-width: 50ch;
+}
+
+.screenplay-editor-root [data-screenplay-block][data-block-type="SCENE_HEADING"]:first-child {
+  margin-top: 0;
+}
+
+.screenplay-editor-root [data-screenplay-block][data-block-type="ACTION"] {
+  font-weight: 400;
+  margin-left: 0.5in;
+  margin-right: 0.5in;
+  margin-top: 12pt;
+  margin-bottom: 12pt;
+  max-width: 50ch;
+}
+
+.screenplay-editor-root [data-screenplay-block][data-block-type="CHARACTER"] {
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-left: 2.7in;
+  margin-right: 1.5in;
+  margin-top: 12pt;
+  margin-bottom: 0;
+  max-width: 18ch;
+}
+
+.screenplay-editor-root [data-screenplay-block][data-block-type="PARENTHETICAL"] {
+  font-weight: 400;
+  font-style: italic;
+  margin-left: 2.2in;
+  margin-right: 2.5in;
+  margin-top: 0;
+  margin-bottom: 0;
+  max-width: 13ch;
+}
+
+.screenplay-editor-root [data-screenplay-block][data-block-type="DIALOGUE"] {
+  font-weight: 400;
+  margin-left: 1.5in;
+  margin-right: 1.5in;
+  margin-top: 0;
+  margin-bottom: 12pt;
+  max-width: 30ch;
+}
+
+.screenplay-editor-root [data-screenplay-block][data-block-type="TRANSITION"] {
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: right;
+  margin-left: 4.611in;
+  margin-right: 0.5in;
+  margin-top: 12pt;
+  margin-bottom: 24pt;
+  max-width: 8ch;
+}
+
+/* Adjacent block spacing */
+.screenplay-editor-root [data-screenplay-block][data-block-type="SCENE_HEADING"] + [data-screenplay-block][data-block-type="ACTION"] {
+  margin-top: 0;
+}
+
+.screenplay-editor-root [data-screenplay-block][data-block-type="TRANSITION"] + [data-screenplay-block][data-block-type="SCENE_HEADING"] {
+  margin-top: 0;
+}
+
+.screenplay-editor-root [data-screenplay-block][data-block-type="ACTION"]:has(+ [data-screenplay-block][data-block-type="CHARACTER"]) {
+  margin-bottom: 0;
+}
+
+.screenplay-editor-root [data-screenplay-block][data-block-type="ACTION"] + [data-screenplay-block][data-block-type="CHARACTER"] {
+  margin-top: 0;
+}
+
+.screenplay-editor-root [data-screenplay-block][data-block-type="DIALOGUE"]:has(+ [data-screenplay-block][data-block-type="CHARACTER"]),
+.screenplay-editor-root [data-screenplay-block][data-block-type="DIALOGUE"]:has(+ [data-screenplay-block][data-block-type="PARENTHETICAL"]),
+.screenplay-editor-root [data-screenplay-block][data-block-type="DIALOGUE"]:has(+ [data-screenplay-block][data-block-type="DIALOGUE"]) {
+  margin-bottom: 0;
+}
+
+.screenplay-editor-root [data-screenplay-block][data-block-type="DIALOGUE"] + [data-screenplay-block][data-block-type="CHARACTER"],
+.screenplay-editor-root [data-screenplay-block][data-block-type="DIALOGUE"] + [data-screenplay-block][data-block-type="PARENTHETICAL"] {
+  margin-top: 0;
+}
+
+/* Page cards - Google Docs style: crisp white page, subtle shadow, clear border */
+.screenplay-pages-host [data-rm-pagination] .rm-page-break {
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.08), 0 4px 8px rgba(60, 64, 67, 0.12);
+  border: 1px solid #dadce0;
+  border-radius: 1px;
+}
+
+.screenplay-pages-host.theme-dark [data-rm-pagination] .rm-page-break {
+  background-color: #252525;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(0, 0, 0, 0.4);
+  border: 1px solid #3c4043;
+}
+
+.screenplay-pages-host.theme-dark .screenplay-editor-root {
+  background-color: #252525;
+  caret-color: #f3f4f6;
+}

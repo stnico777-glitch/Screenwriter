@@ -1,0 +1,9 @@
+# TipTap Pro registry for @tiptap-pro/extension-pages
+# Copy to .npmrc and add your token:
+# 1. Get token from https://cloud.tiptap.dev/v2/features/pro-extensions
+# 2. cp .npmrc.example .npmrc
+# 3. Replace ${TIPTAP_PRO_TOKEN} with your token, or set env var:
+#    export TIPTAP_PRO_TOKEN=your-token
+# 4. npm install
+@tiptap-pro:registry=https://registry.tiptap.dev/
+//registry.tiptap.dev/:_authToken=${TIPTAP_PRO_TOKEN}

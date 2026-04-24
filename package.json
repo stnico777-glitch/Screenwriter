@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "chrometester": "node test-10-page-script.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "playwright": "^1.58.2"
+  }
+}
